@@ -2,16 +2,17 @@ import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Trophy, Target, Users, Award, ArrowRight, Mail, Phone, MapPin } from 'lucide-react';
+import { Trophy, Target, Users, Award, ArrowRight, Mail, Phone, MapPin, Calendar } from 'lucide-react';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
 import StatCard from '@/components/StatCard.jsx';
 import PlayerCard from '@/components/PlayerCard.jsx';
 import FixtureCard from '@/components/FixtureCard.jsx';
+
 import ResultCard from '@/components/ResultCard.jsx';
-import NewsCard from '@/components/NewsCard.jsx';
 import GalleryImage from '@/components/GalleryImage.jsx';
 import SponsorLogo from '@/components/SponsorLogo.jsx';
+import SectionDivider from '@/components/SectionDivider.jsx';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -233,12 +234,19 @@ function HomePage() {
 
       <Header />
 
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="https://horizons-cdn.hostinger.com/c08f80aa-5c30-4737-be1f-b17a082df271/final_rajasthan_logo-1Bq5e.png" alt="Stadium lights background" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/90 via-primary/70 to-secondary/60" />
-          <div className="golden-particles" />
-        </div>
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28">
+         <div className="absolute inset-0">
+  <img
+    src="/images/team_pic2.png"
+    alt="Rajasthani Yodhas Team Photo"
+    className="w-full h-full object-cover object-[center_38%]"
+  />
+
+  {/* Blue & Gold Overlay */}
+  <div className="absolute inset-0 bg-gradient-to-br from-[#0D47A1]/85 via-[#0A357A]/70 to-black/60" />
+
+  <div className="golden-particles" />
+</div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div initial={{
@@ -250,84 +258,135 @@ function HomePage() {
         }} transition={{
           duration: 0.8
         }}>
-            <div className="w-32 h-32 bg-white/10 backdrop-blur-sm rounded-3xl flex items-center justify-center mx-auto mb-8 animate-float">
-              <span className="text-6xl font-bold text-white">RY</span>
-            </div>
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6" style={{
-            letterSpacing: '-0.02em'
-          }}>
-              RAJASTHANI YODHAS
-            </h1>
+        <img
+    src="/images/logos/ry-logo.png"
+    alt="Rajasthani Yodhas"
+    className="w-48 md:w-56 mx-auto mb-8 rounded-3xl animate-float shadow-2xl object-cover"
+/>
+<h1
+  className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6"
+  style={{
+    letterSpacing: "-0.02em",
+    fontFamily: "Cinzel"
+  }}
+>
+  <span className="text-white">RAJASTHANI</span>
+  <span className="block text-[#E8A300]">YODHAS</span>
+</h1>
             <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto leading-relaxed">
               The Pride of Rajasthan. The Spirit of Warriors. The Future of Softball Cricket.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button asChild size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 text-lg px-8 py-6">
-                <Link to="/players">
-                  <Users className="mr-2 h-5 w-5" />
-                  Meet the Team
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="bg-white/10 backdrop-blur-sm text-white border-white/30 hover:bg-white/20 text-lg px-8 py-6">
-                <Link to="/news">
-                  Latest News
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
-            </div>
+            
           </motion.div>
         </div>
       </section>
+      {/* ================= ISCL SECTION ================= */}
 
-      <section className="py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <motion.div initial={{
-            opacity: 0,
-            x: -30
-          }} whileInView={{
-            opacity: 1,
-            x: 0
-          }} transition={{
-            duration: 0.6
-          }} viewport={{
-            once: true
-          }}>
-              <img src="https://images.unsplash.com/photo-1677868818231-b5e09bcfc5e3?w=800" alt="Rajasthani Yodhas team spirit" className="rounded-2xl shadow-2xl" />
-            </motion.div>
-            <motion.div initial={{
-            opacity: 0,
-            x: 30
-          }} whileInView={{
-            opacity: 1,
-            x: 0
-          }} transition={{
-            duration: 0.6
-          }} viewport={{
-            once: true
-          }}>
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-balance" style={{
-              letterSpacing: '-0.02em'
-            }}>
-                About Rajasthani Yodhas
-              </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                Representing the warrior spirit of Rajasthan, Rajasthani Yodhas embodies the values of courage, teamwork, and excellence in softball cricket. Our team brings together talented players who share a passion for the game and a commitment to bringing glory to Rajasthan.
-              </p>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-                Competing in the Indian Softball Cricket League (ISCL), we strive to showcase the best of Rajasthani talent while upholding the highest standards of sportsmanship and discipline. Every match is an opportunity to honor our heritage and inspire the next generation of cricketers.
-              </p>
-              <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
-                <Link to="/about">
-                  Learn More About Us
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
-            </motion.div>
-          </div>
-        </div>
-      </section>
+<section className="py-24 bg-gradient-to-b from-white to-gray-100">
 
+  <div className="max-w-6xl mx-auto px-6">
+<div className="text-center">
+
+      {/* ISCL Logo */}
+
+      <a
+        href="https://isclcricket.in/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-block hover:scale-105 transition duration-300"
+      >
+        <img
+          src="/images/logos/iscl-logo.png"
+          alt="ISCL"
+          className="h-28 mx-auto mb-8"
+        />
+      </a>
+
+      {/* Title */}
+
+      <p className="uppercase tracking-[0.45em] text-[#E8A300] text-sm font-semibold mb-3">
+
+        OFFICIAL FRANCHISE
+
+      </p>
+
+      <h2
+        className="text-5xl font-bold text-[#0D47A1] mb-8"
+        style={{ fontFamily: "Cinzel" }}
+      >
+        INDIAN SOFTBALL
+        <br />
+        CRICKET LEAGUE
+      </h2>
+
+      {/* Divider */}
+
+      <div className="w-32 h-1 bg-[#E8A300] mx-auto rounded-full mb-10"></div>
+
+      {/* Description */}
+
+      <p className="text-lg text-gray-700 leading-9 max-w-4xl mx-auto">
+
+        Rajasthani Yodhas proudly represents the state of Rajasthan in the
+
+        <span className="font-semibold text-[#0D47A1]">
+
+          {" "}Indian Softball Cricket League (ISCL)
+
+        </span>
+
+        , promoting excellence, sportsmanship, and the fearless warrior spirit that defines Rajasthan.
+
+        As an official ISCL franchise, our mission is to inspire young talent,
+
+        strengthen the softball cricket community, and carry forward the league's
+
+        vision of taking the sport from
+
+        <span className="font-semibold text-[#E8A300]">
+
+          {" "}Gully to Glory.
+
+        </span>
+
+      </p>
+
+      {/* Tagline */}
+
+      <div className="my-10">
+
+        <p
+          className="text-3xl text-[#E8A300] italic"
+          style={{ fontFamily: "Cinzel" }}
+        >
+          "Gully to Glory"
+        </p>
+
+      </div>
+
+      {/* Button */}
+
+      <a
+        href="https://isclcricket.in/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+
+        <Button
+          className="bg-[#0D47A1] hover:bg-[#08306B] text-white px-10 py-6 rounded-full text-lg shadow-xl"
+        >
+          Explore ISCL Website →
+        </Button>
+
+      </a>
+</div>
+
+  </div>
+
+</section>
+
+      <SectionDivider icon={Trophy} className="bg-gradient-to-b from-gray-100 to-muted py-6" />
+      
       <section className="py-24 bg-muted">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial={{
@@ -370,56 +429,7 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div initial={{
-          opacity: 0,
-          y: 20
-        }} whileInView={{
-          opacity: 1,
-          y: 0
-        }} transition={{
-          duration: 0.6
-        }} viewport={{
-          once: true
-        }} className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-balance" style={{
-            letterSpacing: '-0.02em'
-          }}>
-              Featured Players
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Meet the stars of our squad
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {featuredPlayers.map((player, index) => <motion.div key={player.id} initial={{
-            opacity: 0,
-            y: 20
-          }} whileInView={{
-            opacity: 1,
-            y: 0
-          }} transition={{
-            duration: 0.6,
-            delay: index * 0.1
-          }} viewport={{
-            once: true
-          }}>
-                <PlayerCard player={player} onClick={() => {}} />
-              </motion.div>)}
-          </div>
-
-          <div className="text-center mt-12">
-            <Button asChild size="lg" variant="outline">
-              <Link to="/players">
-                View Full Squad
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      <SectionDivider icon={Calendar} className="bg-muted py-6" />
 
       <section className="py-24 bg-muted">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -472,6 +482,8 @@ function HomePage() {
         </div>
       </section>
 
+      <SectionDivider icon={Award} className="bg-gradient-to-b from-muted to-background py-6" />
+
       <section className="py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial={{
@@ -523,107 +535,7 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="py-24 bg-muted">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div initial={{
-          opacity: 0,
-          y: 20
-        }} whileInView={{
-          opacity: 1,
-          y: 0
-        }} transition={{
-          duration: 0.6
-        }} viewport={{
-          once: true
-        }} className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-balance" style={{
-            letterSpacing: '-0.02em'
-          }}>
-              Team Gallery
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Moments that define us
-            </p>
-          </motion.div>
-
-          <div className="columns-1 md:columns-2 lg:columns-3 gap-6">
-            {galleryImages.map((image, index) => <motion.div key={image.id} initial={{
-            opacity: 0,
-            y: 20
-          }} whileInView={{
-            opacity: 1,
-            y: 0
-          }} transition={{
-            duration: 0.6,
-            delay: index * 0.1
-          }} viewport={{
-            once: true
-          }} className="mb-6 break-inside-avoid">
-                <GalleryImage image={image} onClick={() => setSelectedImage(image)} />
-              </motion.div>)}
-          </div>
-
-          <div className="text-center mt-12">
-            <Button asChild size="lg" variant="outline">
-              <Link to="/gallery">
-                View Full Gallery
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div initial={{
-          opacity: 0,
-          y: 20
-        }} whileInView={{
-          opacity: 1,
-          y: 0
-        }} transition={{
-          duration: 0.6
-        }} viewport={{
-          once: true
-        }} className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-balance" style={{
-            letterSpacing: '-0.02em'
-          }}>
-              Latest News
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Stay updated with team news
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {latestNews.map((article, index) => <motion.div key={article.id} initial={{
-            opacity: 0,
-            y: 20
-          }} whileInView={{
-            opacity: 1,
-            y: 0
-          }} transition={{
-            duration: 0.6,
-            delay: index * 0.1
-          }} viewport={{
-            once: true
-          }}>
-                <NewsCard article={article} />
-              </motion.div>)}
-          </div>
-
-          <div className="text-center mt-12">
-            <Button asChild size="lg" variant="outline">
-              <Link to="/news">
-                View All News
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      <SectionDivider icon={Users} className="bg-gradient-to-b from-background to-muted py-6" />
 
       <section className="py-24 bg-muted">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -676,84 +588,6 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="py-24 bg-background">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div initial={{
-          opacity: 0,
-          y: 20
-        }} whileInView={{
-          opacity: 1,
-          y: 0
-        }} transition={{
-          duration: 0.6
-        }} viewport={{
-          once: true
-        }} className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-balance" style={{
-            letterSpacing: '-0.02em'
-          }}>
-              Get in Touch
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Have questions? We'd love to hear from you
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-            <div className="text-center p-6 bg-muted rounded-2xl">
-              <Mail className="h-8 w-8 text-primary mx-auto mb-4" />
-              <h3 className="font-semibold mb-2">Email</h3>
-              <p className="text-sm text-muted-foreground">info@rajasthaniyodhas.com</p>
-            </div>
-            <div className="text-center p-6 bg-muted rounded-2xl">
-              <Phone className="h-8 w-8 text-primary mx-auto mb-4" />
-              <h3 className="font-semibold mb-2">Phone</h3>
-              <p className="text-sm text-muted-foreground">+91 98765 43210</p>
-            </div>
-            <div className="text-center p-6 bg-muted rounded-2xl">
-              <MapPin className="h-8 w-8 text-primary mx-auto mb-4" />
-              <h3 className="font-semibold mb-2">Location</h3>
-              <p className="text-sm text-muted-foreground">Jaipur, Rajasthan</p>
-            </div>
-          </div>
-
-          <form onSubmit={handleContactSubmit} className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium mb-2">Name</label>
-                <Input id="name" type="text" value={contactForm.name} onChange={e => setContactForm({
-                ...contactForm,
-                name: e.target.value
-              })} placeholder="Your name" className="text-foreground" />
-              </div>
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium mb-2">Email</label>
-                <Input id="email" type="email" value={contactForm.email} onChange={e => setContactForm({
-                ...contactForm,
-                email: e.target.value
-              })} placeholder="your.email@example.com" className="text-foreground" />
-              </div>
-            </div>
-            <div>
-              <label htmlFor="subject" className="block text-sm font-medium mb-2">Subject</label>
-              <Input id="subject" type="text" value={contactForm.subject} onChange={e => setContactForm({
-              ...contactForm,
-              subject: e.target.value
-            })} placeholder="What is this about?" className="text-foreground" />
-            </div>
-            <div>
-              <label htmlFor="message" className="block text-sm font-medium mb-2">Message</label>
-              <Textarea id="message" value={contactForm.message} onChange={e => setContactForm({
-              ...contactForm,
-              message: e.target.value
-            })} placeholder="Your message" rows={6} className="text-foreground" />
-            </div>
-            <Button type="submit" size="lg" className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
-              Send Message
-            </Button>
-          </form>
-        </div>
-      </section>
 
       {selectedImage && <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" onClick={() => setSelectedImage(null)}>
           <div className="max-w-5xl w-full">

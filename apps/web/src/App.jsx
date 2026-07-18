@@ -8,9 +8,7 @@ import PlayersPage from './pages/PlayersPage.jsx';
 import FixturesPage from './pages/FixturesPage.jsx';
 import ResultsPage from './pages/ResultsPage.jsx';
 import GalleryPage from './pages/GalleryPage.jsx';
-import NewsPage from './pages/NewsPage.jsx';
-import SponsorsPage from './pages/SponsorsPage.jsx';
-import ContactPage from './pages/ContactPage.jsx';
+import OwnersPage from './pages/OwnersPage.jsx';
 
 function App() {
   return (
@@ -23,9 +21,7 @@ function App() {
         <Route path="/fixtures" element={<FixturesPage />} />
         <Route path="/results" element={<ResultsPage />} />
         <Route path="/gallery" element={<GalleryPage />} />
-        <Route path="/news" element={<NewsPage />} />
-        <Route path="/sponsors" element={<SponsorsPage />} />
-        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/owners" element={<OwnersPage />} />
       </Routes>
     </Router>
   );

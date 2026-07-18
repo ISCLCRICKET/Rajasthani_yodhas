@@ -2,9 +2,10 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
-import { Target, Users, Award, Heart } from 'lucide-react';
+import { Target, Users, Award, Heart, Trophy, Shield } from 'lucide-react';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
+import SectionDivider from '@/components/SectionDivider.jsx';
 import { Card, CardContent } from '@/components/ui/card';
 
 function AboutPage() {
@@ -100,16 +101,26 @@ function AboutPage() {
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
+              className="relative group"
             >
-              <img
-                src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800"
-                alt="Team celebration"
-                className="rounded-2xl shadow-2xl"
-              />
+              {/* Premium Glow Accent */}
+              <div className="absolute -inset-2 rounded-2xl bg-gradient-to-r from-[#0D47A1] to-[#E8A300] opacity-30 blur-lg group-hover:opacity-40 transition-opacity duration-500" />
+              
+              <div className="relative overflow-hidden rounded-2xl border border-gray-200/10 shadow-2xl">
+                <img
+                  src="/images/hero/about_pic.png"
+                  alt="Rajasthani Yodhas Team History"
+                  className="w-full h-[400px] object-cover object-[center_20%] transform group-hover:scale-[1.03] transition-all duration-700"
+                />
+                {/* Subtle gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
+              </div>
             </motion.div>
           </div>
         </div>
       </section>
+
+      <SectionDivider icon={Target} className="bg-gradient-to-b from-background to-muted py-6" />
 
       <section className="py-24 bg-muted">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -144,6 +155,8 @@ function AboutPage() {
           </div>
         </div>
       </section>
+
+      <SectionDivider icon={Heart} className="bg-gradient-to-b from-muted to-background py-6" />
 
       <section className="py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -187,6 +200,8 @@ function AboutPage() {
           </div>
         </div>
       </section>
+
+      <SectionDivider icon={Award} className="bg-gradient-to-b from-background to-muted py-6" />
 
       <section className="py-24 bg-muted">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -257,6 +272,8 @@ function AboutPage() {
         </div>
       </section>
 
+      <SectionDivider icon={Trophy} className="bg-gradient-to-b from-muted to-background py-6" />
+
       <section className="py-24 bg-background">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -296,7 +313,9 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="py-24 bg-primary text-primary-foreground">
+      <SectionDivider icon={Shield} className="bg-gradient-to-b from-background to-muted py-6" />
+
+      <section className="py-24 bg-muted border-t border-b border-border/50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -304,10 +323,10 @@ function AboutPage() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-balance" style={{letterSpacing: '-0.02em'}}>
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-balance text-[#0D47A1]" style={{letterSpacing: '-0.02em', fontFamily: 'Cinzel'}}>
               Team Philosophy
             </h2>
-            <p className="text-xl leading-relaxed opacity-90">
+            <p className="text-xl leading-relaxed text-muted-foreground italic font-medium max-w-3xl mx-auto">
               "We play not just to win, but to honor the warrior spirit of Rajasthan. Every match is an opportunity to showcase our skills, uphold our values, and inspire others. We believe in the power of teamwork, the importance of discipline, and the pursuit of excellence in everything we do."
             </p>
           </motion.div>

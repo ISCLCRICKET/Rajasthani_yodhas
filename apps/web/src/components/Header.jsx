@@ -24,9 +24,7 @@ function Header() {
     { name: 'Fixtures', path: '/fixtures' },
     { name: 'Results', path: '/results' },
     { name: 'Gallery', path: '/gallery' },
-    { name: 'News', path: '/news' },
-    { name: 'Sponsors', path: '/sponsors' },
-    { name: 'Contact', path: '/contact' }
+    { name: 'Owners', path: '/owners' }
   ];
 
   const isActive = (path) => location.pathname === path;
@@ -41,9 +39,15 @@ function Header() {
         <div className="flex items-center justify-between h-20">
           <div className="flex items-center gap-4">
             <Link to="/" className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center">
-                <span className="text-2xl font-bold text-primary-foreground">RY</span>
-              </div>
+              <div className="flex items-center justify-center w-14 h-14 rounded-xl bg-white shadow-md overflow-hidden">
+
+  <img
+    src="/images/logos/ry-logo.png"
+    alt="Rajasthani Yodhas"
+    className="w-11 h-11 object-contain"
+  />
+
+</div>
               <div className="hidden sm:block">
                 <div className="text-xl font-bold text-primary" style={{letterSpacing: '-0.02em'}}>
                   Rajasthani Yodhas
